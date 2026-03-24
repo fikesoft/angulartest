@@ -14,8 +14,8 @@ FROM nginx:1.27-alpine AS runtime
 
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
-# Angular application output path for @angular/build:application
-COPY --from=builder /app/dist/movie-angular/browser /usr/share/nginx/html
+# Angular build output path from this project
+COPY --from=builder /app/dist/movieAngular /usr/share/nginx/html
 
 EXPOSE 80
 
