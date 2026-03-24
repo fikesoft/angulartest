@@ -1,0 +1,61 @@
+<form [formGroup]="movieForm" (ngSubmit)="onSubmitMovieForm()"
+    class="mx-auto w-full max-w-3xl rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+    <div class="mb-8 flex flex-col gap-2">
+        <p class="text-sm font-semibold uppercase tracking-[0.22em] text-slate-500">Quick Add</p>
+        <h2 class="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">Save a title to your list</h2>
+        <p class="max-w-2xl text-sm leading-6 text-slate-600 sm:text-base">
+            Use this placeholder form to capture a movie or series, assign a genre, and mark whether you
+            have already watched it.
+        </p>
+    </div>
+
+    <div class="grid gap-6 sm:grid-cols-2">
+        <div class="sm:col-span-2">
+            <label for="movie-name" class="mb-2 block text-sm font-medium text-slate-800">Title</label>
+            <input id="movie-name" name="movieName" type="text" placeholder="Interstellar"
+                class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-slate-900 focus:bg-white focus:ring-4 focus:ring-slate-200"
+                formControlName="movieTitle" />
+        </div>
+
+        <div>
+            <label for="movie-genre" class="mb-2 block text-sm font-medium text-slate-800">Genre</label>
+            <select id="movie-genre" name="movieGenre" formControlName="movieGenre"
+                class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-slate-900 focus:bg-white focus:ring-4 focus:ring-slate-200">
+                <option value="">Select a genre</option>
+                <option value="sci-fi">Sci-Fi</option>
+                <option value="drama">Drama</option>
+                <option value="thriller">Thriller</option>
+                <option value="comedy">Comedy</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="watch-status" class="mb-2 block text-sm font-medium text-slate-800">Watch status</label>
+            <select id="watch-status" name="watchStatus" formControlName="movieStatus"
+                class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-slate-900 focus:bg-white focus:ring-4 focus:ring-slate-200">
+                <option value="">Choose status</option>
+                <option value="watched">Watched</option>
+                <option value="watching">Currently watching</option>
+                <option value="planned">Plan to watch</option>
+            </select>
+        </div>
+
+        <div class="sm:col-span-2">
+            <label for="notes" class="mb-2 block text-sm font-medium text-slate-800">Notes</label>
+            <textarea id="notes" name="notes" rows="4" placeholder="Why this title is on your radar..."
+                formControlName="movieDescription"
+                class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-slate-900 focus:bg-white focus:ring-4 focus:ring-slate-200"></textarea>
+        </div>
+    </div>
+
+    <div class="mt-8 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+        <button type="reset" (click)="onClearMovieForm()"
+            class="inline-flex items-center justify-center rounded-full border border-slate-300 px-5 py-3 text-sm font-medium text-slate-700 transition hover:border-slate-400 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-300 focus:ring-offset-2">
+            Clear
+        </button>
+        <button type="submit"
+            class="inline-flex items-center justify-center rounded-full bg-slate-950 px-5 py-3 text-sm font-medium text-white shadow-sm transition hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-300 focus:ring-offset-2">
+            Save title
+        </button>
+    </div>
+</form>
